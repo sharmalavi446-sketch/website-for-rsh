@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise 🎀</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee, #e6b8ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #59385e;
+}
+
+.card {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(15px);
+  width: 90%;
+  max-width: 480px;
+  padding: 35px 23px;
+  border: 2px solid white;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 15px 45px #714c8540;
+  position: relative;
+  z-index: 2;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 18px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+input {
+  padding: 13px;
+  width: 85%;
+  border: 2px solid #d5a8e9;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 18px;
+  outline: none;
+  margin: 15px 0;
+  background: #fff9ff;
+}
+
+button {
+  border: none;
+  background: #bd83cf;
+  color: white;
+  padding: 13px 25px;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+  transition: .2s;
+  box-shadow: 0 5px 15px #9c70a744;
+}
+
+button:hover {
+  background: #995eb3;
+  transform: scale(1.05);
+}
+
+#buttons {
+  min-height: 100px;
+  position: relative;
+}
+
+#noBtn {
+  position: relative;
+}
+
+.small {
+  font-size: 13px;
+  opacity: .7;
+}
+
+.decor {
+  font-size: 38px;
+  margin: 15px;
+}
+
+.heart {
+  position: fixed;
+  top: -30px;
+  font-size: 22px;
+  animation: fall 8s linear infinite;
+  pointer-events: none;
+  opacity: .7;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- PAGE 1: PASSWORD -->
+<section class="page active" id="page1">
+
+  <div class="decor">🔐 🎀 ✨</div>
+
+  <h1>A little password first 💗</h1>
+
+  <p>
+    Password yaad h dalle,
+    nhi toh puchh na 😭
+  </p>
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Enter password..."
+  >
+
+  <br>
+
+  <button onclick="checkPassword()">
+    Open it 💌
+  </button>
+
+  <p id="error" style="color:#d44b75;"></p>
+
+</section>
+
+<!-- PAGE 2: DOG QUESTION -->
+<section class="page" id="page2">
+
+  <div class="decor">🐶 🐾 🦴</div>
+
+  <h1>Are you a dog? 🐕</h1>
+
+  <p>Be honest. Don't lie now. 🤨</p>
+
+  <div id="buttons">
+
+    <button onclick="goTo(3)">
+      YES 🐶
+    </button>
+
+    <button id="noBtn">
+      NO 😇
+    </button>
+
+  </div>
+
+  <p class="small">
+    Choose wisely... 👀
+  </p>
+
+</section>
+
+<!-- PAGE 3: DOG CONFIRMATION -->
+<section class="page" id="page3">
+
+  <div class="decor">😭 🐕 🤡</div>
+
+  <h1>HAHAHAHA!</h1>
+
+  <p>
+    Haa sale pta hi tha tu kutta h,
+    sabit bhi hogya 😂
+    <br><br>
+
+    Ab tu ye bta ki wo tujhe
+    chhor ke kyu gyi thi? 💀
+    <br><br>
+
+    Khair chhor,
+    age tere liye ek surprise h. 🎁
+  </p>
+
+  <button onclick="goTo(4)">
+    Surprise 🎁
+  </button>
+
+</section>
+
+<!-- PAGE 4: FAKE SURPRISE -->
+<section class="page" id="page4">
+
+  <div class="decor">🎁 🎀 🤭</div>
+
+  <h1>SURPRISE TIME!</h1>
+
+  <p>
+    Surprise ke naam p kitni jaldi agya tu 😭
+    <br><br>
+
+    Chal koi surprise nhi,
+    tu meko surprise gift de diyo New Year ka. 😂
+  </p>
+
+  <button onclick="goTo(5)">
+    Next ➜
+  </button>
+
+</section>
+
+<!-- PAGE 5: NICE MESSAGE -->
+<section class="page" id="page5">
+
+  <div class="decor">💗 🌷 🫶🏻</div>
+
+  <h1>Okay listen...</h1>
+
+  <p>
+    Mjak kr rhi hu serious le liyo 😂
+    <br><br>
+
+    But tu achha ldka toh h wese,
+    kabhi kabhi pagalpanti krta h
+    but that's okayy. ✨
+  </p>
+
+  <button onclick="goTo(6)">
+    Aage chal 😭
+  </button>
+
+</section>
+
+<!-- PAGE 6: NEW YEAR -->
+<section class="page" id="page6">
+
+  <div class="decor">🎆 🥳 🎊</div>
+
+  <h1>HAPPY NEW YEAR! 🎉</h1>
+
+  <p>
+    Bhai happy new year in advance 🥳
+    <br><br>
+
+    Ab advance me kuchh de bhi diyo. 😂
+    <br><br>
+
+    Chal ab kuchh nhi h agee.
+  </p>
+
+  <button onclick="goTo(7)">
+    Next page ➜
+  </button>
+
+</section>
+
+<!-- PAGE 7: FINAL ROAST -->
+<section class="page" id="page7">
+
+  <div class="decor">😭 🐶 🐍 💀</div>
+
+  <h1>OYE BAS KAR BHAI!</h1>
+
+  <p>
+    Yha bhi agya tu? 😭
+    <br><br>
+
+    Chal a hi gya toh chale ja bhaiye.
+    <br><br>
+
+    Lekin bhai tu toh sach mein
+    <b>ke naagmani leke hi jayega!</b> 🐍💎
+  </p>
+
+  <div class="decor">
+    🧌 🪄 💎 🐉
+  </div>
+
+  <h2>AB NIKAL IDHAR SE 😂</h2>
+
+  <p class="small">
+    Congratulations! You wasted your
+    precious time here. 💀
+    <br><br>
+
+    Made with 100% pagalpanti 💗
+  </p>
+
+  <div class="decor">
+    🎀 ✨ 🥳 🫶🏻 🎉
+  </div>
+
+</section>
+
+</div>
+
+<script>
+
+// PAGE NAVIGATION
+function goTo(number) {
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page' + number)
+    .classList.add('active');
+
+}
+
+// PASSWORD CHECK
+function checkPassword() {
+
+  const pass = document.getElementById('password').value;
+
+  if (pass === '0000') {
+
+    goTo(2);
+
+  } else {
+
+    document.getElementById('error').innerText =
+      'Galat password! Dobara soch 😂';
+
+  }
+
+}
+
+// ENTER KEY PASSWORD
+document.getElementById('password')
+.addEventListener('keydown', function(event) {
+
+  if (event.key === 'Enter') {
+    checkPassword();
+  }
+
+});
+
+// RUNAWAY NO BUTTON
+const noBtn = document.getElementById('noBtn');
+const buttonArea = document.getElementById('buttons');
+
+function moveNoButton() {
+
+  const maxX = Math.max(
+    0,
+    buttonArea.clientWidth - noBtn.offsetWidth
+  );
+
+  const maxY = Math.max(
+    0,
+    buttonArea.clientHeight - noBtn.offsetHeight
+  );
+
+  noBtn.style.position = 'absolute';
+
+  noBtn.style.left = Math.random() * maxX + 'px';
+  noBtn.style.top = Math.random() * maxY + 'px';
+
+}
+
+noBtn.addEventListener('mouseenter', moveNoButton);
+
+noBtn.addEventListener('touchstart', function(event) {
+  event.preventDefault();
+  moveNoButton();
+});
+
+noBtn.addEventListener('click', moveNoButton);
+
+// FLOATING DECORATIONS
+const decorations = ['💗', '✨', '💕', '🌸', '🎀'];
+
+for (let i = 0; i < 22; i++) {
+
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+
+  heart.innerText =
+    decorations[Math.floor(Math.random() * decorations.length)];
+
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  heart.style.animationDelay =
+    Math.random() * 8 + 's';
+
+  heart.style.animationDuration =
+    (6 + Math.random() * 6) + 's';
+
+  document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
